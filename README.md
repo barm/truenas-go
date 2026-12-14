@@ -95,6 +95,9 @@ Without a fallback, these operations return `client.ErrUnsupportedOperation`.
 | Cron Jobs | `CronServiceAPI` | `NewCronService(Caller, Version)` |
 | Filesystem | `FilesystemServiceAPI` | `NewFilesystemService(FileCaller, Version)` |
 | Groups | `GroupServiceAPI` | `NewGroupService(Caller, Version)` |
+| NFS Shares & Config | `NFSServiceAPI` | `NewNFSService(Caller, Version)` |
+| Periodic Snapshot Tasks | `SnapshotTaskServiceAPI` | `NewSnapshotTaskService(Caller, Version)` |
+| System Services | `ServiceServiceAPI` | `NewServiceService(AsyncCaller, Version)` |
 | Users | `UserServiceAPI` | `NewUserService(Caller, Version)` |
 | VMs | `VMServiceAPI` | `NewVMService(AsyncCaller, Version)` |
 | Virt (Containers) | `VirtServiceAPI` | `NewVirtService(AsyncCaller, Version)` |

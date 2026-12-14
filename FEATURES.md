@@ -2,7 +2,7 @@
 
 TrueNAS version: 25.04
 
-Total API methods: 771 | Implemented: 84 (10.9%) | Tested: 84 (100.0% of implemented)
+Total API methods: 771 | Implemented: 99 (12.8%) | Tested: 99 (100.0% of implemented)
 
 ## Covered Namespaces
 
@@ -16,9 +16,12 @@ Total API methods: 771 | Implemented: 84 (10.9%) | Tested: 84 (100.0% of impleme
 | FilesystemService | filesystem | 13 | 2 (15%) | 2 (100%) |
 | GroupService | group | 8 | 5 (62%) | 5 (100%) |
 | InterfaceService | interface | 23 | 1 (4%) | 1 (100%) |
+| NFSService | nfs, sharing.nfs | 11 | 7 (64%) | 7 (100%) |
 | NetworkService | network.general | 1 | 1 (100%) | 1 (100%) |
 | ReportingService | reporting | 8 | 2 (25%) | 2 (100%) |
+| ServiceService | service | 9 | 2 (22%) | 2 (100%) |
 | SnapshotService | zfs.snapshot | 9 | 7 (78%) | 7 (100%) |
+| SnapshotTaskService | pool.snapshottask | 10 | 6 (60%) | 6 (100%) |
 | SystemService | system | 14 | 2 (14%) | 2 (100%) |
 | UserService | user | 13 | 5 (38%) | 5 (100%) |
 | VMService | vm, vm.device | 51 | 10 (20%) | 10 (100%) |
@@ -250,6 +253,27 @@ Total API methods: 771 | Implemented: 84 (10.9%) | Tested: 84 (100.0% of impleme
 | interface.websocket_local_ip |  |  |  |  |
 | interface.xmit_hash_policy_choices |  |  |  |  |
 
+### NFSService — `nfs` (6 methods)
+
+| API Method | Implemented | Go Method | Tested | Tests |
+|------------|:-----------:|-----------|:------:|------:|
+| nfs.bindip_choices |  |  |  |  |
+| nfs.client_count |  |  |  |  |
+| nfs.config | ✓ | GetConfig | ✓ | 2 |
+| nfs.get_nfs3_clients |  |  |  |  |
+| nfs.get_nfs4_clients |  |  |  |  |
+| nfs.update | ✓ | UpdateConfig | ✓ | 2 |
+
+### NFSService — `sharing.nfs` (5 methods)
+
+| API Method | Implemented | Go Method | Tested | Tests |
+|------------|:-----------:|-----------|:------:|------:|
+| sharing.nfs.create | ✓ | CreateShare | ✓ | 3 |
+| sharing.nfs.delete | ✓ | DeleteShare | ✓ | 1 |
+| sharing.nfs.get_instance | ✓ | GetShare | ✓ | 3 |
+| sharing.nfs.query | ✓ | ListShares | ✓ | 2 |
+| sharing.nfs.update | ✓ | UpdateShare | ✓ | 2 |
+
 ### NetworkService — `network.general` (1 methods)
 
 | API Method | Implemented | Go Method | Tested | Tests |
@@ -269,6 +293,20 @@ Total API methods: 771 | Implemented: 84 (10.9%) | Tested: 84 (100.0% of impleme
 | reporting.netdata_graphs | ✓ | ListGraphs | ✓ | 4 |
 | reporting.update |  |  |  |  |
 
+### ServiceService — `service` (9 methods)
+
+| API Method | Implemented | Go Method | Tested | Tests |
+|------------|:-----------:|-----------|:------:|------:|
+| service.get_instance |  |  |  |  |
+| service.query | ✓ | Get, List | ✓ | 5 |
+| service.reload |  |  |  |  |
+| service.restart |  |  |  |  |
+| service.start |  |  |  |  |
+| service.started |  |  |  |  |
+| service.started_or_enabled |  |  |  |  |
+| service.stop |  |  |  |  |
+| service.update | ✓ | SetEnable | ✓ | 1 |
+
 ### SnapshotService — `zfs.snapshot` (9 methods)
 
 | API Method | Implemented | Go Method | Tested | Tests |
@@ -282,6 +320,21 @@ Total API methods: 771 | Implemented: 84 (10.9%) | Tested: 84 (100.0% of impleme
 | zfs.snapshot.release | ✓ | Release | ✓ | 2 |
 | zfs.snapshot.rollback | ✓ | Rollback | ✓ | 3 |
 | zfs.snapshot.update |  |  |  |  |
+
+### SnapshotTaskService — `pool.snapshottask` (10 methods)
+
+| API Method | Implemented | Go Method | Tested | Tests |
+|------------|:-----------:|-----------|:------:|------:|
+| pool.snapshottask.create | ✓ | Create | ✓ | 3 |
+| pool.snapshottask.delete | ✓ | Delete | ✓ | 1 |
+| pool.snapshottask.delete_will_change_retention_for |  |  |  |  |
+| pool.snapshottask.get_instance | ✓ | Get | ✓ | 3 |
+| pool.snapshottask.max_count |  |  |  |  |
+| pool.snapshottask.max_total_count |  |  |  |  |
+| pool.snapshottask.query | ✓ | List | ✓ | 2 |
+| pool.snapshottask.run | ✓ | Run | ✓ | 1 |
+| pool.snapshottask.update | ✓ | Update | ✓ | 2 |
+| pool.snapshottask.update_will_change_retention_for |  |  |  |  |
 
 ### SystemService — `system` (14 methods)
 
@@ -409,7 +462,7 @@ Total API methods: 771 | Implemented: 84 (10.9%) | Tested: 84 (100.0% of impleme
 | virt.instance.stop | ✓ | StopInstance | ✓ | 3 |
 | virt.instance.update | ✓ | UpdateInstance | ✓ | 3 |
 
-## Uncovered Namespaces (93 namespaces, 491 methods)
+## Uncovered Namespaces (89 namespaces, 461 methods)
 
 | Namespace | Methods |
 |-----------|--------:|
@@ -469,18 +522,14 @@ Total API methods: 771 | Implemented: 84 (10.9%) | Tested: 84 (100.0% of impleme
 | ldap | 4 |
 | mail | 4 |
 | network.configuration | 3 |
-| nfs | 6 |
 | pool.resilver | 2 |
 | pool.scrub | 7 |
-| pool.snapshottask | 10 |
 | privilege | 6 |
 | replication | 13 |
 | replication.config | 2 |
 | reporting.exporters | 6 |
 | route | 2 |
 | rsynctask | 6 |
-| service | 9 |
-| sharing.nfs | 5 |
 | sharing.smb | 8 |
 | smart | 2 |
 | smart.test | 10 |

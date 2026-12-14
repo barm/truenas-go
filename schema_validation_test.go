@@ -211,3 +211,86 @@ func TestEmptyStringParamsRejectedBySchema(t *testing.T) {
 		}
 	}
 }
+
+func TestNFSShareParamsMatchSchema(t *testing.T) {
+	tests := []struct {
+		name string
+		opts CreateNFSShareOpts
+	}{
+		{name: "minimal", opts: CreateNFSShareOpts{Path: "/mnt/tank/share", Enabled: true}},
+		{
+			name: "all fields",
+			opts: CreateNFSShareOpts{
+				Path: "/mnt/tank/share", Comment: "Share", Networks: []string{"192.168.1.0/24"},
+				Hosts: []string{"192.168.1.100"}, ReadOnly: true, MaprootUser: "root", MaprootGroup: "wheel",
+				MapallUser: "brian", MapallGroup: "dialout", Security: []string{"SYS"}, Enabled: true,
+			},
+		},
+	}
+
+	svc := NewNFSService(nil, Version{Major: 25, Minor: 4})
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			params := svc.shareOptsToParams(tt.opts)
+			assertValid(t, "sharing.nfs.create", 0, params)
+			assertValid(t, "sharing.nfs.update", 1, params)
+		})
+	}
+}
+
+func TestNFSConfigParamsMatchSchema(t *testing.T) {
+	tests := []struct {
+		name string
+		opts UpdateNFSConfigOpts
+	}{
+		{name: "empty", opts: UpdateNFSConfigOpts{}},
+		{
+			name: "all fields",
+			opts: UpdateNFSConfigOpts{
+				Servers: Int64Ptr(0), AllowNonroot: BoolPtr(true), Protocols: []string{"NFSV3", "NFSV4"},
+				V4Krb: BoolPtr(false), V4Domain: StringPtr(""), Bindip: []string{},
+				MountdPort: Int64Ptr(618), RpcstatdPort: Int64Ptr(0), RpclockdPort: Int64Ptr(0),
+				MountdLog: BoolPtr(false), StatdLockdLog: BoolPtr(false), UserdManageGids: BoolPtr(false),
+				RDMA: BoolPtr(false),
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			assertValid(t, "nfs.update", 0, nfsConfigOptsToParams(tt.opts))
+		})
+	}
+}
+
+func TestSnapshotTaskParamsMatchSchema(t *testing.T) {
+	tests := []struct {
+		name string
+		opts CreateSnapshotTaskOpts
+	}{
+		{
+			name: "minimal",
+			opts: CreateSnapshotTaskOpts{
+				Dataset:  "tank/data",
+				Schedule: SnapshotTaskSchedule{Minute: "0", Hour: "*", Dom: "*", Month: "*", Dow: "*"},
+			},
+		},
+		{
+			name: "all fields",
+			opts: CreateSnapshotTaskOpts{
+				Dataset: "tank/data", Recursive: true, LifetimeValue: 30, LifetimeUnit: "DAY", Enabled: true,
+				Exclude: []string{"tank/data/tmp"}, NamingSchema: "auto-%Y-%m-%d_%H-%M", AllowEmpty: false,
+				Schedule: SnapshotTaskSchedule{Minute: "0", Hour: "0", Dom: "*", Month: "*", Dow: "*", Begin: "00:00", End: "23:59"},
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			params := snapshotTaskOptsToParams(tt.opts)
+			assertValid(t, "pool.snapshottask.create", 0, params)
+			params["fixate_removal_date"] = true
+			assertValid(t, "pool.snapshottask.update", 1, params)
+		})
+	}
+}
